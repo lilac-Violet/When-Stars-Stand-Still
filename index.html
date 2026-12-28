@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Stars Stand Still — A cosmic experiment</title>
+<style>
+:root{--bg:#080b1b;--ink:#f4f1ff;--muted:#a8a8c7;--violet:#a78bfa;--cyan:#72e5ef;--gold:#f5d58a;--glass:rgba(21,25,55,.72)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#242052 0,#10142c 38%,#080b1b 78%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px clamp(20px,6vw,90px);border-bottom:1px solid #ffffff18}.brand{letter-spacing:.18em;font-size:12px;color:var(--cyan);text-transform:uppercase}.navnote{font-size:12px;color:var(--muted)}
+.hero{max-width:1050px;margin:0 auto;padding:90px 24px 55px;text-align:center}.eyebrow{color:var(--gold);letter-spacing:.25em;text-transform:uppercase;font-size:11px}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(44px,8vw,88px);line-height:.98;margin:22px 0;background:linear-gradient(110deg,#fff 20%,#b8a5ff 55%,#7ee8ed);color:transparent;background-clip:text}.hero p{max-width:650px;margin:22px auto;color:var(--muted);line-height:1.8;font-size:16px}.scroll{display:inline-block;margin-top:20px;color:var(--gold);text-decoration:none;font-size:12px;letter-spacing:.12em}
+main{max-width:1100px;margin:auto;padding:0 24px 100px}.panel{background:var(--glass);border:1px solid #b8b4ff2c;border-radius:24px;box-shadow:0 20px 80px #0005;backdrop-filter:blur(18px);padding:clamp(20px,4vw,38px);margin:25px 0}.panelhead{display:flex;justify-content:space-between;gap:20px;align-items:start}.kicker{font-size:10px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}.panel h2{font:400 clamp(25px,4vw,38px) Georgia,serif;margin:9px 0 12px}.sub{color:var(--muted);line-height:1.7;font-size:14px;max-width:680px}
+#universe{width:100%;height:340px;display:block;margin:12px auto 0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}.control{background:#090d20a8;border:1px solid #ffffff15;border-radius:16px;padding:18px}.control label{display:flex;justify-content:space-between;color:#ddd9f5;font-size:13px;margin-bottom:14px}.control output{color:var(--gold);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--violet)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:1px solid #b7a5ff66;background:#a78bfa20;color:var(--ink);padding:11px 17px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px;transition:.2s}button:hover{background:#a78bfa45;transform:translateY(-1px)}button.primary{background:linear-gradient(110deg,#8064d9,#397eaa);border:0}.readout{color:var(--cyan);font-size:13px;margin-top:15px;min-height:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.fact{padding:20px;border:1px solid #ffffff18;border-radius:17px;background:#ffffff08}.fact b{display:block;color:var(--gold);font:24px Georgia,serif;margin-bottom:8px}.fact p{color:var(--muted);font-size:13px;line-height:1.65;margin:0}
+.future{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.future button{border-radius:16px;text-align:left;padding:18px;min-height:118px}.future strong{display:block;font:20px Georgia,serif;margin-bottom:8px}.future span{font-size:12px;color:var(--muted);line-height:1.5}.future button.active{border-color:var(--cyan);background:#72e5ef18}
+.note{font-size:12px;color:#8586aa;line-height:1.7;margin-top:18px}.footer{text-align:center;color:#77799c;font-size:12px;padding:20px}
+@media(max-width:700px){.hero{padding-top:65px}.controls,.grid,.future{grid-template-columns:1fr}#universe{height:270px}.panelhead{display:block}.navnote{display:none}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<nav><div class="brand">✦ The cosmic observatory</div><div class="navnote">A thought experiment about our universe</div></nav>
+<header class="hero"><div class="eyebrow">An experiment in space & time</div><h1>When Stars<br>Stand Still</h1><p>The universe is expanding. Galaxies are drifting apart, space itself is stretching, and the cosmos is changing every moment. But what if that expansion stopped?</p><a class="scroll" href="#experiment">↓ ENTER THE EXPERIMENT</a></header>
+<main>
+<section class="panel" id="experiment">
+<div class="panelhead"><div><div class="kicker">01 / The living universe</div><h2>Change the fate of space</h2><p class="sub">Move the control and watch this tiny model universe respond. The dots are galaxies; their changing distances represent the expansion or contraction of space.</p></div></div>
+<canvas id="universe" aria-label="Animated model of galaxies moving in an expanding or contracting universe"></canvas>
+<div class="controls">
+<div class="control"><label for="rate">Cosmic expansion rate <output id="rateOut">1.0×</output></label><input id="rate" type="range" min="-1" max="2" step=".1" value="1"><div class="note">Negative values contract, zero pauses, positive values expand.</div></div>
+<div class="control"><label for="age">Time into the future <output id="ageOut">0 billion years</output></label><input id="age" type="range" min="0" max="100" value="0"><div class="note">A playful timeline, not a precise cosmological prediction.</div></div>
+</div>
+<div class="actions"><button class="primary" id="toggle">Ⅱ Pause motion</button><button id="reset">↺ Reset universe</button><button id="random">✧ Scatter galaxies</button></div><div class="readout" id="status" aria-live="polite">The cosmos is expanding. Galaxies drift apart as space stretches.</div>
+</section>
+<section class="panel"><div class="kicker">02 / Three possible stories</div><h2>Which future are we imagining?</h2><p class="sub">Select a scenario to change the model. These are simplified possibilities: the real universe's fate depends on the contents of the cosmos and how its expansion evolves.</p>
+<div class="future">
+<button class="active" data-rate="1"><strong>Endless expansion</strong><span>Space keeps stretching. Distant galaxies move farther beyond our view.</span></button>
+<button data-rate="0"><strong>The great pause</strong><span>Expansion stops in this model. Distances between galaxies hold steady.</span></button>
+<button data-rate="-0.7"><strong>Cosmic rewind</strong><span>Expansion reverses and the model universe begins to contract.</span></button>
+</div></section>
+<section class="panel"><div class="kicker">03 / Reality check</div><h2>What would actually happen?</h2><div class="grid">
+<div class="fact"><b>Space stretches</b><p>On the largest scales, galaxies are carried apart by the expansion of space. It is not simply an explosion from one central point.</p></div>
+<div class="fact"><b>Gravity still matters</b><p>Local structures such as galaxies and solar systems are held together by gravity and do not simply expand along with the universe.</p></div>
+<div class="fact"><b>Dark energy?</b><p>Observations indicate that cosmic expansion is accelerating. The nature of dark energy remains one of modern cosmology's biggest questions.</p></div>
+</div><p class="note">This interactive is an educational analogy, not a full cosmological simulation. The rate slider is illustrative and does not calculate the universe's actual scale factor or predict real cosmic events.</p></section>
+<div class="footer">✦ Keep wondering. The universe is stranger than it looks. ✦</div>
+</main>
+<script>
+const bg=document.getElementById('stars'),bctx=bg.getContext('2d');let stars=[];
+function sizeBg(){bg.width=innerWidth*devicePixelRatio;bg.height=innerHeight*devicePixelRatio;bctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.floor(innerWidth/4)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.3+.2,a:Math.random()*.65+.15,p:Math.random()*6}))}
+function drawBg(t){bctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{bctx.globalAlpha=s.a*(.7+.3*Math.sin(t*.001+s.p));bctx.fillStyle='#dcd8ff';bctx.beginPath();bctx.arc(s.x,s.y,s.r,0,Math.PI*2);bctx.fill()});bctx.globalAlpha=1;requestAnimationFrame(drawBg)}addEventListener('resize',sizeBg);sizeBg();requestAnimationFrame(drawBg);
+const canvas=document.getElementById('universe'),ctx=canvas.getContext('2d'),rate=document.getElementById('rate'),age=document.getElementById('age'),rateOut=document.getElementById('rateOut'),ageOut=document.getElementById('ageOut'),status=document.getElementById('status');
+let galaxies=[],scale=1,playing=true,last=0;
+function resize(){const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);if(!galaxies.length)scatter()}
+function scatter(){const w=canvas.clientWidth,h=canvas.clientHeight;galaxies=Array.from({length:46},()=>({x:(Math.random()-.5)*w*.85,y:(Math.random()-.5)*h*.72,r:1+Math.random()*2.5,hue:Math.random()*80+190}));scale=1;age.value=0;ageOut.textContent='0 billion years';draw()}
+function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);const cx=w/2,cy=h/2;const g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.55);g.addColorStop(0,'rgba(117,94,201,.13)');g.addColorStop(1,'rgba(8,11,27,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);galaxies.forEach(o=>{let x=cx+o.x*scale,y=cy+o.y*scale;if(x<-15||x>w+15||y<-15||y>h+15)return;ctx.beginPath();ctx.fillStyle='hsla('+o.hue+',90%,78%,.9)';ctx.shadowBlur=12;ctx.shadowColor='hsla('+o.hue+',90%,70%,.8)';ctx.arc(x,y,o.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0});ctx.beginPath();ctx.strokeStyle='#b9a8ff33';ctx.arc(cx,cy,Math.min(w,h)*.39,0,Math.PI*2);ctx.stroke()}
+function updateLabels(){rateOut.textContent=Number(rate.value).toFixed(1)+'×';ageOut.textContent=age.value+' billion years';document.querySelectorAll('.future button').forEach(b=>b.classList.toggle('active',Math.abs(Number(b.dataset.rate)-Number(rate.value))<.06))}
+rate.addEventListener('input',()=>{updateLabels();describe()});age.addEventListener('input',()=>{ageOut.textContent=age.value+' billion years';scale=Math.max(.28,1+Number(rate.value)*Number(age.value)*.012);draw()});
+function describe(){const v=Number(rate.value);status.textContent=v>0?'The cosmos is expanding. Galaxies drift apart as space stretches.':v===0?'Expansion has paused in this model. The large-scale distances hold steady.':'The model is contracting. Galaxies move closer together.'}
+document.querySelectorAll('.future button').forEach(b=>b.addEventListener('click',()=>{rate.value=b.dataset.rate;updateLabels();describe();scale=Math.max(.28,1+Number(rate.value)*Number(age.value)*.012);draw()}));
+document.getElementById('toggle').addEventListener('click',e=>{playing=!playing;e.currentTarget.textContent=playing?'Ⅱ Pause motion':'▶ Resume motion'});
+document.getElementById('reset').addEventListener('click',()=>{rate.value=1;age.value=0;scale=1;updateLabels();describe();draw()});
+document.getElementById('random').addEventListener('click',scatter);
+function animate(t){if(playing&&last){let dt=Math.min((t-last)/1000,.05);const v=Number(rate.value);scale=Math.max(.28,Math.min(2.6,scale+v*dt*.035));draw()}last=t;requestAnimationFrame(animate)}resize();addEventListener('resize',resize);updateLabels();requestAnimationFrame(animate);
+</script>
+</body></html>
